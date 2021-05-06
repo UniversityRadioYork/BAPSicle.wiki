@@ -7,9 +7,16 @@ A player provides the following functionality:
 - Loads a singular audio file (currently only used for MP3 format) into memory at any given time.
 - Allows playback, seeking and setting audio markers/cue points of the loaded item.
 - Outputs audio to a single (stereo) sound card output.
-- Triggers tracklisting API calls to make record of it's audio playout.
+- Triggers tracklisting API calls to make records of it's audio playout.
 - Stores a "Show Plan" of the audio items (PlanItem) it can play.
 - Provides a messaging protocol to control it/report it's status.
+
+The player uses Pygame's mixer, each instance of which must be run in a separate Process (rather than thread/asyncio function) to allow Pygame (and by extension, SDL) to run multiple instances with different files/hardware outputs.
+
+Why did we use Pygame, I hear you ask? Because it was:
+* Simple to implement (a nice API, rather than file streams, handles etc)
+* Supported setting different hardware outputs
+* Supported MP3's and WAVs, with nice features like fading in/out for future use.
 
 In the standard configuration, there are 3 concurrent instances of players. Each instance does not directly talk to other instances, they operate solely via the communication protocol using Python's MultiProcessing Queues.
 
