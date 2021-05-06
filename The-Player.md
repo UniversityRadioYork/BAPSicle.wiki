@@ -1,0 +1,1 @@
+The player is the big money part of BAPS3, it's the bit that makes the noise, remembers what you want to play, and most importantly, the biggest part to screw up in difficult to trace ways. Here's a rundown of how it works.
