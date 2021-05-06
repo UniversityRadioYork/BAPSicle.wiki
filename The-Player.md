@@ -18,9 +18,23 @@ As of writing, BAPSicle can support an arbitrary number of players via config op
 # Communications
 The player has a main loop, this checks for incoming command messages from the rest of BAPSicle. Each known command will return a response message informing the client if it was successful or not. See the following table of commands.
 
-## Command Listing
+## Command Format
 The commands are almost a 1-1 mapping on functions in `player.py`. All commands except OUTPUT are only available when the player is correctly initialized.
 
+The *command message* format is as follows, comprising of colon separated values. If a command has no extra fields, it is not required. The command should not end in a trailing colon.
+
+> SRC:COMMAND:EXTRAFIELDS
+
+The player will *respond* with a message in the following format, which begins with the *command message* sent in, followed by a STATUS of either "OKAY" or "FAIL", depending on if the player accepted this command and performed the expected action.
+
+> SRC:COMMAND:EXTRAFIELDS:STATUS
+
+## Status Updates
+The player also sends regular updates to clients, reporting its status. These are triggered whenever anything in the player's state changes, except when a state parameter is rate limited. JSON is the full player state represented {"foo":"bar"...}
+
+> ALL:STATUS:JSON
+
+## Command Listing
 | Command       | Extra Fields  | Allowed When | Description |
 | ------------- | ------------- | ----------- | ------------ |
 | GET_PLAN      | [PlanID] Str: The ID for the plan | - | The player should request from the API a show plan with the given ID. The Show Plan will be CLEARed, but the loaded item will not be affected. | 
