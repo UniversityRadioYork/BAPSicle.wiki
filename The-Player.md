@@ -61,6 +61,9 @@ The player will also scream playback position (in float seconds) updates if the 
 | AUTOADVANCE   | [Enabled] Bool ("True", "False"): The new setting for Auto Advance | - | Determines whether, on reaching the end of the current file, the player should automatically LOAD the next PlanItem weight in the show plan, or just STOP. |
 | REPEAT        | [Mode] RepeatMode ("all", "one", "none"): The new repeat setting. | - | Only applies when AUTOADVANCE Enabled, Determines whether, on advancing, the player loads **all**: the next PlanItem (wrapping from last PlanItem to first if at end of show plan), **one**: Commits a STOP (doesn't auto advance) **none**: Only when the end of playback of the last item is reached is a STOP performed, else auto advances. |
 | PLAYONLOAD    | [Enabled] Bool ("True", "False"): The new setting for Play On Load | - | Determines whether, on LOADing an item, it automatically PLAYs. |
+| OUTPUT        | [OutputName] Str: The name of the sound output to switch to. | - | Switches sound output of player, resumes playback if was playing for hot-switching. "None" sets to PC's default sound output. |
+| STATUS        | - | - | Doesn't perform an action, just returns the JSON representation of the current server status. |
+| QUIT          | - | - | Let the player exit cleanly. |
 
 
 # Notes
