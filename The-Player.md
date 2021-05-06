@@ -34,11 +34,24 @@ The player also sends regular updates to clients, reporting its status. These ar
 
 > ALL:STATUS:JSON
 
+## Position Updates
+The player will also scream playback position (in float seconds) updates if the player is playing in the following format:
+
+> ALL:POS:0.0
+
 ## Command Listing
 | Command       | Extra Fields  | Allowed When | Description |
 | ------------- | ------------- | ----------- | ------------ |
+| - **Show Plan** - | - | - | - |
+| CLEAR         | - | - | Removes all PlanItems from the Show Plan. Leaves the loaded item unaffected. |
 | GET_PLAN      | [PlanID] Str: The ID for the plan | - | The player should request from the API a show plan with the given ID. The Show Plan will be CLEARed, but the loaded item will not be affected. | 
 | LOAD          | [Weight] Int: The PlanItem index in the show plan to load. | Not playing | Loads the item from the show plan list, ready for immediate playback. Applies SEEK to cue markers if present. See below. |
+| ADD           | [PlanItem] JSON: Representation of the PlanItem | - | Adds new PlanItem to the show plan list, in the position of the "weight" set in the PlanItem. |
+| REMOVE        | [Weight] Int: The PlanItem index | - | Removes the item with given weight from the show plan. Leaves the loaded item unaffected. |
+| SETMARKER     | [TimeslotItemId] Int: The id of the plan item to set markers on, [Marker] JSON: Representation of Marker | - | Adds/replaces a audio marker on the associated PlanItem with TimeslotItemId. |
+| RESETPLAYED   | [Weight] Int: The PlanItem index in the show plan to reset the play count of. | - | Resets the play counter of the item. |
+| - **Playback** -  | - | - | - |
+| UNLOAD        | - | Not playing | Releases any currently loaded PlanItem from RAM. |
 | PLAY          | - | Not playing | Start playing from the current audio position, effectively un-pausing the player. |
 | UNPAUSE       | - | Not playing | Same as PLAY. |
 | PAUSE         | - | Playing | The player stops playing audio, but remembers it's audio position for later resume.      |
@@ -47,7 +60,12 @@ The player also sends regular updates to clients, reporting its status. These ar
 | SEEK          | [Position] Float: Number of seconds in the file to move the audio position to. | Loaded | This will take effect if playing or not. |
 | AUTOADVANCE   | [Enabled] Bool ("True", "False"): The new setting for Auto Advance | - | Determines whether, on reaching the end of the current file, the player should automatically LOAD the next PlanItem weight in the show plan, or just STOP. |
 | REPEAT        | [Mode] RepeatMode ("all", "one", "none"): The new repeat setting. | - | Only applies when AUTOADVANCE Enabled, Determines whether, on advancing, the player loads **all**: the next PlanItem (wrapping from last PlanItem to first if at end of show plan), **one**: Commits a STOP (doesn't auto advance) **none**: Only when the end of playback of the last item is reached is a STOP performed, else auto advances. |
-| PLAYONLOAD    | [Enabled] Bool ("True", "False"): The new setting for Play On Load | - | Determines whether, on LOADing an item, it automatically PLAYs.
+| PLAYONLOAD    | [Enabled] Bool ("True", "False"): The new setting for Play On Load | - | Determines whether, on LOADing an item, it automatically PLAYs. |
+
+
+# Notes
+
+The Command Protocol has some inconsistencies, some of which are originally based on the implementation inside WebStudio. These should be resolved soon.
 
 
 
